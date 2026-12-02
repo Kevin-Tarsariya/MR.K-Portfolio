@@ -1,0 +1,20 @@
+<svg width="800" height="480" viewBox="0 0 800 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="480" fill="#101010"/>
+  <rect x="24" y="24" width="752" height="432" rx="16" fill="#171717" stroke="#303030" stroke-width="2"/>
+  <text x="56" y="76" fill="#F5F5F5" font-family="sans-serif" font-size="18" font-weight="600">Manufacturing Unit Network Design</text>
+  <text x="56" y="100" fill="#A1A1AA" font-family="sans-serif" font-size="12">VLAN Segmentation • Subnetting • Redundant Core Topology</text>
+  <line x1="400" y1="160" x2="220" y2="270" stroke="#FF6B24" stroke-width="2"/>
+  <line x1="400" y1="160" x2="580" y2="270" stroke="#FF6B24" stroke-width="2"/>
+  <line x1="220" y1="270" x2="140" y2="370" stroke="#303030" stroke-width="2"/>
+  <line x1="220" y1="270" x2="300" y2="370" stroke="#303030" stroke-width="2"/>
+  <line x1="580" y1="270" x2="500" y2="370" stroke="#303030" stroke-width="2"/>
+  <line x1="580" y1="270" x2="660" y2="370" stroke="#303030" stroke-width="2"/>
+  <rect x="345" y="130" width="110" height="52" rx="10" fill="#101010" stroke="#FF6B24" stroke-width="2"/>
+  <text x="372" y="161" fill="#F5F5F5" font-family="sans-serif" font-size="13" font-weight="600">Core Switch</text>
+  <rect x="165" y="245" width="110" height="46" rx="8" fill="#101010" stroke="#FF9A50"/>
+  <rect x="525" y="245" width="110" height="46" rx="8" fill="#101010" stroke="#FF9A50"/>
+  <rect x="100" y="352" width="80" height="40" rx="8" fill="#101010" stroke="#303030"/>
+  <rect x="260" y="352" width="80" height="40" rx="8" fill="#101010" stroke="#303030"/>
+  <rect x="460" y="352" width="80" height="40" rx="8" fill="#101010" stroke="#303030"/>
+  <rect x="620" y="352" width="80" height="40" rx="8" fill="#101010" stroke="#303030"/>
+</svg>
