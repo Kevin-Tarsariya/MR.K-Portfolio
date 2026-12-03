@@ -186,11 +186,17 @@ export function Navbar() {
                         const target = document.getElementById(id);
                         setMobileOpen(false);
                         if (target) {
-                          const y =
+                          const y = Math.max(
+                            0,
                             target.getBoundingClientRect().top +
-                            window.scrollY -
-                            72;
-                          window.scrollTo(0, Math.max(0, y));
+                              window.scrollY -
+                              72
+                          );
+                          window.scrollTo({
+                            top: y,
+                            behavior: "instant" as ScrollBehavior,
+                          });
+                          window.dispatchEvent(new Event("scroll"));
                         }
                       }}
                       className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
