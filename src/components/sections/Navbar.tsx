@@ -65,15 +65,24 @@ export function Navbar() {
     href: string
   ) => {
     e.preventDefault();
+    const wasMobileOpen = mobileOpen;
     setMobileOpen(false);
     const id = href.replace("#", "");
     setTimeout(() => {
       const target = document.getElementById(id);
-      if (target) {
+      if (!target) return;
+      const lenis = (
+        window as Window & {
+          __lenis?: { scrollTo: (el: HTMLElement, opts?: { offset?: number }) => void };
+        }
+      ).__lenis;
+      if (lenis) {
+        lenis.scrollTo(target, { offset: -72 });
+      } else {
         const y = target.getBoundingClientRect().top + window.scrollY - 72;
         window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
       }
-    }, 60);
+    }, wasMobileOpen ? 240 : 0);
   };
 
   return (

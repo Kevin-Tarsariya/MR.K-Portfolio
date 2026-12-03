@@ -43,6 +43,7 @@ export function PortfolioClient() {
       duration: 1.15,
       smoothWheel: true,
     });
+    (window as Window & { __lenis?: Lenis }).__lenis = lenis;
 
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -170,6 +171,7 @@ export function PortfolioClient() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      delete (window as Window & { __lenis?: Lenis }).__lenis;
       lenis.destroy();
       ctx.revert();
     };
