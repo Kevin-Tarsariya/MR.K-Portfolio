@@ -29,6 +29,10 @@ html {
   color: #f5f5f5;
 }
 
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
 body {
   background-color: #101010;
   color: #f5f5f5;

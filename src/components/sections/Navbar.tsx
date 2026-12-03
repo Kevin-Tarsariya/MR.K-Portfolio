@@ -64,7 +64,6 @@ export function Navbar() {
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string
   ) => {
-    e.preventDefault();
     setMobileOpen(false);
     const id = href.replace("#", "");
     const target = document.getElementById(id);
@@ -77,10 +76,8 @@ export function Navbar() {
     ).__lenis;
 
     if (lenis) {
+      e.preventDefault();
       lenis.scrollTo(target, { offset: -72 });
-    } else {
-      const y = target.getBoundingClientRect().top + window.scrollY - 72;
-      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     }
   };
 
