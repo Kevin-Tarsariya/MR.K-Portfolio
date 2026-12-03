@@ -36,23 +36,27 @@ export function PortfolioClient() {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
 
     if (prefersReducedMotion) return;
 
-    const lenis = new Lenis({
-      duration: 1.15,
-      smoothWheel: true,
-    });
-    (window as Window & { __lenis?: Lenis }).__lenis = lenis;
-
-    lenis.on("scroll", ScrollTrigger.update);
-
+    let lenis: Lenis | null = null;
     let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
+
+    if (!isTouchDevice) {
+      lenis = new Lenis({
+        duration: 1.15,
+        smoothWheel: true,
+      });
+      (window as Window & { __lenis?: Lenis }).__lenis = lenis;
+      lenis.on("scroll", ScrollTrigger.update);
+
+      const raf = (time: number) => {
+        lenis?.raf(time);
+        rafId = requestAnimationFrame(raf);
+      };
       rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
+    }
 
     const ctx = gsap.context(() => {
       // Master scrub timeline driving the 3D character & camera across all 6 stages
@@ -172,7 +176,7 @@ export function PortfolioClient() {
     return () => {
       cancelAnimationFrame(rafId);
       delete (window as Window & { __lenis?: Lenis }).__lenis;
-      lenis.destroy();
+      lenis?.destroy();
       ctx.revert();
     };
   }, []);
