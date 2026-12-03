@@ -184,13 +184,14 @@ export function Navbar() {
                       onClick={() => {
                         const id = item.href.replace("#", "");
                         const target = document.getElementById(id);
+                        setMobileOpen(false);
                         if (target) {
-                          target.scrollIntoView({
-                            behavior: "smooth",
-                            block: "start",
-                          });
+                          const y =
+                            target.getBoundingClientRect().top +
+                            window.scrollY -
+                            72;
+                          window.scrollTo(0, Math.max(0, y));
                         }
-                        setTimeout(() => setMobileOpen(false), 120);
                       }}
                       className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
                         isActive
