@@ -24,7 +24,6 @@ const socialIconMap = {
 interface FormValues {
   name: string;
   email: string;
-  subject: string;
   message: string;
 }
 
@@ -32,7 +31,6 @@ export function ContactSection() {
   const [values, setValues] = useState<FormValues>({
     name: "",
     email: "",
-    subject: "",
     message: "",
   });
   const [status, setStatus] = useState<
@@ -53,12 +51,11 @@ export function ContactSection() {
     if (
       values.name.trim().length < 2 ||
       !values.email.includes("@") ||
-      values.subject.trim().length < 3 ||
       values.message.trim().length < 10
     ) {
       setStatus("error");
       setFeedback(
-        "Please fill in all fields (valid email, subject 3+ chars, message 10+ chars)."
+        "Please fill in your name, a valid email, and a message (10+ characters)."
       );
       return;
     }
@@ -86,7 +83,7 @@ export function ContactSection() {
             template_params: {
               name: values.name.trim(),
               email: values.email.trim(),
-              subject: values.subject.trim(),
+              subject: "Portfolio Contact",
               message: values.message.trim(),
               from_name: values.name.trim(),
               from_email: values.email.trim(),
@@ -111,7 +108,7 @@ export function ContactSection() {
 
       setStatus("success");
       setFeedback("Your message has been sent successfully!");
-      setValues({ name: "", email: "", subject: "", message: "" });
+      setValues({ name: "", email: "", message: "" });
     } catch {
       setStatus("error");
       setFeedback(
@@ -223,26 +220,6 @@ export function ContactSection() {
                     className="w-full px-4 py-3 rounded-xl bg-[#101010] border border-[#303030] text-sm text-[#F5F5F5] placeholder:text-[#A1A1AA]/50 focus:border-[#FF6B24] transition-colors"
                   />
                 </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="contact-subject"
-                  className="block text-xs font-mono uppercase tracking-wider text-[#A1A1AA] mb-2"
-                >
-                  Subject
-                </label>
-                <input
-                  id="contact-subject"
-                  name="subject"
-                  type="text"
-                  required
-                  minLength={3}
-                  value={values.subject}
-                  onChange={handleChange}
-                  placeholder="Project inquiry, opportunity, or collaboration"
-                  className="w-full px-4 py-3 rounded-xl bg-[#101010] border border-[#303030] text-sm text-[#F5F5F5] placeholder:text-[#A1A1AA]/50 focus:border-[#FF6B24] transition-colors"
-                />
               </div>
 
               <div>
