@@ -178,18 +178,28 @@ export function Navbar() {
                 {navigationItems.map((item) => {
                   const isActive = activeSection === item.id;
                   return (
-                    <a
+                    <button
                       key={item.id}
-                      href={item.href}
-                      onClick={(e) => handleNavClick(e, item.href)}
-                      className={`px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                      type="button"
+                      onClick={() => {
+                        const id = item.href.replace("#", "");
+                        const target = document.getElementById(id);
+                        if (target) {
+                          target.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                          });
+                        }
+                        setTimeout(() => setMobileOpen(false), 120);
+                      }}
+                      className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
                         isActive
                           ? "bg-[#FF6B24]/15 text-[#FF9A50] border border-[#FF6B24]/40"
                           : "text-[#A1A1AA] hover:text-[#F5F5F5] hover:bg-[#171717]"
                       }`}
                     >
                       {item.label}
-                    </a>
+                    </button>
                   );
                 })}
                 <div className="pt-2 mt-2 border-t border-[#303030] sm:hidden">
