@@ -22,9 +22,19 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      "https://kevin-tarsariya-portfolio.vercel.app"
+  ),
   title: "Kevin Tarsariya (Mr.K) — Full Stack & MERN Stack Developer Portfolio",
   description:
     "Official portfolio of Kevin Tarsariya (Mr.K), a Full Stack, MERN Stack, React, and Frontend Developer from Surat, Gujarat, India.",
+  alternates: {
+    canonical: "/",
+  },
+  verification: {
+    google: "zCtq9ol1j653hEVtR_KN8NTPRYfrlya1T7PFN8FZ9gw",
+  },
   keywords: [
     "kevin tarsariya",
     "kevin",
