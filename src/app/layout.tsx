@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ||
       "https://kevin-tarsariya-portfolio.vercel.app"
   ),
-  title: "Kevin Tarsariya (Mr.K) — Full Stack & MERN Stack Developer Portfolio",
+  title: "Kevin Tarsariya — Full Stack & MERN Stack Developer Portfolio",
   description:
-    "Official portfolio of Kevin Tarsariya (Mr.K), a Full Stack, MERN Stack, React, and Frontend Developer from Surat, Gujarat, India.",
+    "Official portfolio of Kevin Tarsariya, a Full Stack, MERN Stack, React, and Frontend Developer from Surat, Gujarat, India.",
   alternates: {
     canonical: "/",
   },
@@ -38,8 +38,6 @@ export const metadata: Metadata = {
   keywords: [
     "kevin tarsariya",
     "kevin",
-    "Mr.K",
-    "Mr.K portfolio",
     "Kevin Tarsariya",
     "Kevin Tarsariya portfolio",
     "Kevin Tarsariya Surat",
@@ -59,15 +57,15 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Kevin Tarsariya (Mr.K) — MERN Stack & Frontend Developer Portfolio",
+    title: "Kevin Tarsariya — MERN Stack & Frontend Developer Portfolio",
     description:
-      "Kevin Tarsariya (Mr.K) — MERN Stack Developer, React Developer, and Frontend Developer based in Surat, Gujarat, India.",
+      "Kevin Tarsariya — MERN Stack Developer, React Developer, and Frontend Developer based in Surat, Gujarat, India.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kevin Tarsariya (Mr.K) — Web Development Portfolio",
+    title: "Kevin Tarsariya — Web Development Portfolio",
     description: profileData.tagline,
   },
 };
